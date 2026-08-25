@@ -1,0 +1,7 @@
+# (참고용) 자체 로컬 데이터셋 학습 설정. Roboflow에서 받으면 roboflow_dataset/data.yaml 을 대신 사용하세요.
+path: data
+train: images/train
+val: images/val
+
+names:
+  0: termite

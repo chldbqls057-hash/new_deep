@@ -1,0 +1,10 @@
+# torch/torchvision은 먼저 CPU 전용으로 설치하는 것을 권장 (README 참고)
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+opencv-python>=4.8.0
+numpy>=1.24.0
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.3.0
+roboflow>=1.1.0
+python-dotenv>=1.0.0
+pandas>=2.0.0
