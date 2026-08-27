@@ -9,6 +9,7 @@ API 키는 이 파일이나 채팅에 적지 말고 .env 파일에 저장하세�
 """
 import argparse
 import os
+import shutil
 import time
 from datetime import datetime
 
@@ -23,6 +24,11 @@ def cmd_download(args):
     api_key = args.api_key or os.environ.get("ROBOFLOW_API_KEY")
     if not api_key:
         raise SystemExit("ROBOFLOW_API_KEY가 없습니다. .env 파일을 만들거나 --api-key로 전달하세요.")
+
+    if os.path.isdir(args.out):
+        # roboflow SDK가 대상 폴더가 이미 있으면 조용히 아무것도 안 받아오는 경우가 있어서
+        # (이전 버전 폴더가 남아있으면 재다운로드가 통째로 무시됨), 먼저 비워준다.
+        shutil.rmtree(args.out)
 
     rf = Roboflow(api_key=api_key)
     version = rf.workspace(args.workspace).project(args.project).version(args.version)
